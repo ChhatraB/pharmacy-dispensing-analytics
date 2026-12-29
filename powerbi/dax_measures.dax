@@ -1,0 +1,61 @@
+-- =========================================================
+-- Power BI DAX Measures: Tasks 12–14
+-- Model: Community Pharmacy & Dispensing Operations
+-- Place inside a dedicated _Measures table in Power BI Desktop
+-- =========================================================
+
+-- Task 12: Core measures & safe ratios
+Total Dispensed Qty = SUM(dispensing_events[quantity])
+
+Total Reimbursement = SUM(dispensing_events[reimbursement_gbp])
+
+Gross Cost =
+SUMX(
+    dispensing_events,
+    dispensing_events[quantity] * RELATED(medicines[unit_cost_gbp])
+)
+
+Gross Margin £ = [Total Reimbursement] - [Gross Cost]
+
+Margin % = DIVIDE([Gross Margin £], [Total Reimbursement], 0)
+
+Branch Status Band =
+SWITCH(
+    TRUE(),
+    [Margin %] >= 0.25, "Healthy",
+    [Margin %] >= 0.10, "Watch",
+    "Review"
+)
+
+-- Task 13: Filter-context mastery
+Region Reimbursement =
+CALCULATE(
+    [Total Reimbursement],
+    ALLEXCEPT(branches, branches[region])
+)
+
+Share of Region Reimbursement % =
+DIVIDE([Total Reimbursement], [Region Reimbursement], 0)
+
+-- Task 14: Time intelligence & leaderboard
+Reimbursement LY =
+CALCULATE(
+    [Total Reimbursement],
+    SAMEPERIODLASTYEAR(dim_date[Date])
+)
+
+YoY Growth % =
+DIVIDE(
+    [Total Reimbursement] - [Reimbursement LY],
+    [Reimbursement LY],
+    0
+)
+
+Branch Rank =
+RANKX(
+    ALLSELECTED(branches[branch_name]),
+    [Total Reimbursement],
+    ,
+    DESC,
+    DENSE
+)
