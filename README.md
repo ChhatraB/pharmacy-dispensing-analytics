@@ -3,7 +3,7 @@
 An interactive Power BI dashboard analyzing community pharmacy dispensing operations, branch performance, monthly trends, and estimated dispensing costs.
 
 ## Dashboard Preview
-![Community Pharmacy Operations Dashboard](Powerbi/dashboard_preview.png)
+![Community Pharmacy Operations Dashboard](powerbi/dashboard_preview.png)
 
 ## Data Model (Star Schema)
 The model connects three dimension tables to a central dispensing fact table using active one-to-many (`1:*`) relationships:
@@ -18,7 +18,7 @@ The model connects three dimension tables to a central dispensing fact table usi
 
 ## Repository Structure
 - `pharmacy_ops.xlsx` — Source operational dataset (`branches`, `medicines`, `dispensing_events`)
-- `Powerbi/pharmacy_ops_dashboard.pbix` — Interactive Power BI Desktop report
-- `Powerbi/dashboard_preview.png` — Static report preview screenshot
+- `powerbi/pharmacy_ops_dashboard.pbix` — Interactive Power BI Desktop report
+- `powerbi/dashboard_preview.png` — Static report preview screenshot
 
 > *Note: Built with sample/synthetic operational data for portfolio demonstration.*
