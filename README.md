@@ -5,6 +5,13 @@ An interactive Power BI dashboard analyzing community pharmacy dispensing operat
 ## Dashboard Preview
 ![Community Pharmacy Operations Dashboard](powerbi/dashboard_preview.png)
 
+## v2 Highlights
+- **Time-Intelligence DAX:** Added `Prev Month Items` and `MoM % Change` measures to track month-over-month dispensing volume trends.
+- **Multi-Page Executive Layout:**
+  - **Page 1 — Dispensing Overview:** High-level KPIs, branch workload distribution, and monthly volume trends.
+  - **Page 2 — Cost & Medicines Insights:** Root-cause analysis featuring the `Avg Cost per Item` KPI card, a **Top 5 Medicines by Cost** bar chart (Top N filter), and an interactive **Region** slicer with full cross-filtering.
+- **PL-300 Alignment:** Built on a star schema (`branches`, `medicines`, `dim_date` → `dispensing_events`) using safe division (`DIVIDE`), filter-context modification (`CALCULATE`), and dynamic cross-filtering.
+  
 ## Data Model (Star Schema)
 The model connects three dimension tables to a central dispensing fact table using active one-to-many (`1:*`) relationships:
 - **`branches`** → `dispensing_events`
