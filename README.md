@@ -5,6 +5,12 @@ An interactive Power BI dashboard analyzing community pharmacy dispensing operat
 ## Dashboard Preview
 ![Community Pharmacy Operations Dashboard](powerbi/dashboard_preview.png)
 
+### Page 1 — Dispensing Overview
+![Dispensing Overview](powerbi/Dispensing%20Overview.png)
+
+### Page 2 — Cost & Medicines Insight
+![Cost & Medicines Insight](powerbi/Cost%20%26%20Medicines%20Insight.png)
+
 ## v2 Highlights
 - **Time-Intelligence DAX:** Added `Prev Month Items` and `MoM % Change` measures to track month-over-month dispensing volume trends.
 - **Multi-Page Executive Layout:**
